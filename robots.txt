@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flowavenlighten.github.io/drift-paradise/sitemap.xml
