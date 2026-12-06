@@ -21,7 +21,10 @@
 <style>
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;background:#08080a;color:#d6d8dd;font:500 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
-.tape{flex:none;height:18px;background:repeating-linear-gradient(-45deg,#ffc800 0 22px,#08080a 22px 44px)}
+.tape{flex:none;height:18px;position:relative;overflow:hidden;--s:62.2254px}
+.tape::before{content:"";position:absolute;top:0;bottom:0;left:calc(-1 * var(--s));right:0;background:repeating-linear-gradient(-45deg,#ffc800 0 22px,#08080a 22px 44px);animation:tapeT 1.6s linear infinite;will-change:transform}
+@keyframes tapeT{to{transform:translateX(var(--s))}}
+@media (prefers-reduced-motion:reduce){.tape::before{animation:none}}
 main{flex:1;display:grid;place-items:center;padding:40px 16px}
 .box{width:min(640px,100%);background:#131418;border:1px solid #2e3138;border-top:5px solid #ffc800;padding:clamp(24px,5vw,44px)}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;font:italic 900 22px/1 "Arial Narrow",system-ui,sans-serif;text-transform:uppercase}
